@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MemeLab – Tạo Meme</title><meta name="description" content="Tạo meme online: tải ảnh, thêm chữ, nhãn dán, bộ lọc, vẽ tay rồi xuất PNG, JPG hoặc GIF động ngay trên trình duyệt."><meta name="theme-color" content="#0b0d1c"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><a class="back" href="../../index.html#projects"></a><div class="logo">🎭 MemeLab</div>
+<nav class="tabs" aria-label="Chức năng"><a href="index.html" class="on" aria-current="page">🖼 Tạo Meme</a><a href="gif-tu-anh.html">🎞 GIF từ ảnh</a><a href="video-gif.html">🎬 Video → GIF</a><a href="ban-nhap.html">💾 Bản nháp</a><a href="so-do-trang.html">🗺 Sơ đồ trang</a></nav></header>
+<main>
+<h1 class="sr">MemeLab – Tạo Meme</h1>
+<section id="tab-meme" class="tab on">
+ <div class="ed">
+  <aside class="panel" id="left">
+   <details open><summary>Ảnh nền</summary>
+    <label class="btn big">📁 Tải ảnh lên<input type="file" id="fileBg" accept="image/*" hidden></label>
+    <p class="hint">Hoặc kéo thả ảnh vào khung, hoặc dán ảnh bằng Ctrl+V.</p>
+    <div class="row"><label>Tỉ lệ <select id="aspect"><option value="orig">Theo ảnh gốc</option><option value="1">1:1</option><option value="0.8">4:5</option><option value="0.5625">9:16</option><option value="1.7778">16:9</option></select></label><label>Màu nền <input type="color" id="bgColor" value="#1e293b"></label></div>
+    <p class="hint" style="margin-bottom:4px">Mẫu nền có sẵn (do mình vẽ):</p><div class="tpl" id="tpls"></div>
+   </details>
+   <details open><summary>Thêm vào ảnh</summary>
+    <div class="row"><button class="btn" id="addText">＋ Thêm chữ</button><button class="btn" id="addClassic">Meme trên/dưới</button></div>
+    <p class="hint" style="margin-bottom:4px">Nhãn dán (bấm để thêm):</p><div class="emo" id="emos"></div>
+   </details>
+   <details><summary>Bộ lọc ảnh</summary><div id="filters"></div><button class="btn s" id="fReset">Đặt lại bộ lọc</button></details>
+   <details><summary>Vẽ tay</summary><div class="row"><button class="btn" id="penBtn" aria-pressed="false">✏️ Bật bút</button><input type="color" id="penColor" value="#ff3b5c" aria-label="Màu bút"><input type="range" id="penSize" min="2" max="40" value="8" aria-label="Cỡ bút"></div><div class="row"><button class="btn s" id="penUndo">Xóa nét cuối</button><button class="btn s" id="penClear">Xóa hết nét</button></div></details>
+  </aside>
+  <div class="stage" id="stage"><div class="cwrap" id="cwrap"><canvas id="cv" width="800" height="800" aria-label="Khung chỉnh sửa meme"></canvas><div class="drop" id="drop">Thả ảnh vào đây</div></div>
+   <div class="bar"><button class="btn s" id="undo">↶ Hoàn tác</button><button class="btn s" id="redo">↷ Làm lại</button><button class="btn s" id="playAnim" aria-pressed="false">▶ Xem chuyển động</button><span class="hint" id="info"></span></div></div>
+  <aside class="panel" id="right">
+   <div id="props" hidden>
+    <label>Nội dung<textarea id="pText" rows="2"></textarea></label>
+    <div class="row"><label>Phông chữ<select id="pFont"></select></label><label>Căn lề<select id="pAlign"><option value="center">Giữa</option><option value="left">Trái</option><option value="right">Phải</option></select></label></div>
+    <label>Cỡ chữ <output id="oSize"></output><input type="range" id="pSize" min="10" max="320"></label>
+    <div class="row"><label>Màu chữ <input type="color" id="pColor"></label><label>Màu viền <input type="color" id="pStroke"></label></div>
+    <label>Độ dày viền <output id="oSw"></output><input type="range" id="pSw" min="0" max="12"></label>
+    <label>Xoay <output id="oRot"></output><input type="range" id="pRot" min="-180" max="180"></label>
+    <label>Độ trong suốt <output id="oOp"></output><input type="range" id="pOp" min="10" max="100"></label>
+    <div class="row chk"><label><input type="checkbox" id="pUpper"> IN HOA</label><label><input type="checkbox" id="pBold"> Đậm</label><label><input type="checkbox" id="pShadow"> Đổ bóng</label></div>
+    <div class="row"><label>Hiệu ứng GIF <select id="pAnim"><option value="none">Không</option><option value="shake">Rung</option><option value="bounce">Nảy</option><option value="pulse">Phóng thu</option><option value="wobble">Lắc xoay</option><option value="rainbow">Cầu vồng</option><option value="marquee">Chạy ngang</option><option value="blink">Nhấp nháy</option><option value="type">Gõ từng chữ</option></select></label><label>Biên độ<input type="range" id="pAmp" min="10" max="100"></label></div>
+    <div class="row"><button class="btn s" id="lDup">Nhân đôi</button><button class="btn s" id="lUp">▲ Lên</button><button class="btn s" id="lDown">▼ Xuống</button><button class="btn s d" id="lDel">🗑 Xóa</button></div>
+   </div>
+   <p class="hint" id="noSel">Chọn một chữ hoặc nhãn dán trong ảnh để chỉnh sửa. Kéo để di chuyển, kéo ô vuông ở góc dưới để đổi cỡ, kéo chấm tròn phía trên để xoay.</p>
+   <h2 class="sub">Các lớp</h2><ul id="layers" class="layers"></ul>
+   <label>Hiệu ứng nền (cho GIF)<select id="bgAnim"><option value="none">Không</option><option value="zoom">Phóng to thu nhỏ</option><option value="shake">Rung màn hình</option><option value="hue">Đổi màu liên tục</option><option value="pan">Lia ngang</option></select></label>
+  </aside>
+ </div>
+ <div class="grid2">
+  <div class="card"><h2>Xuất ảnh tĩnh</h2><div class="row"><button class="btn p" id="dlPng">⬇ Tải PNG</button><button class="btn" id="dlJpg">⬇ Tải JPG</button><button class="btn" id="cpImg">📋 Sao chép</button><button class="btn" id="shImg">📤 Chia sẻ</button><button class="btn" id="saveDraft">💾 Lưu bản nháp</button></div><p class="hint" id="expMsg"></p></div>
+  <div class="card"><h2>Xuất GIF động từ meme</h2><p class="hint" style="margin-top:0">Chọn hiệu ứng cho chữ (bảng bên phải) hoặc cho nền, rồi tạo GIF.</p><div class="row"><label>Số khung <select id="gFrames"><option>12</option><option selected>20</option><option>30</option><option>40</option></select></label><label>Mỗi khung <select id="gDelay"><option value="40">40 ms</option><option value="60" selected>60 ms</option><option value="80">80 ms</option><option value="120">120 ms</option></select></label><label>Rộng <select id="gWidth"><option>240</option><option selected>360</option><option>480</option><option>640</option></select></label><button class="btn p" id="mkGif">🎞 Tạo GIF</button></div><progress id="gProg" max="100" value="0" hidden></progress><div id="gOut" class="out"></div></div>
+ </div>
+</section>
+<footer class="foot"><a class="btn" href="../../index.html#projects">← Quay về trang Hồ sơ</a><a class="btn" href="so-do-trang.html">🗺 Xem sơ đồ trang</a></footer>
+</main><div class="toast" id="toast" role="status"></div>
+<script defer src="gif.js"></script><script defer src="common.js"></script><script defer src="editor.js"></script><script defer src="meme.js"></script>
+</body></html>

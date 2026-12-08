@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MemeLab – GIF từ ảnh</title><meta name="description" content="Ghép nhiều ảnh thành ảnh GIF động, chỉnh thời gian từng khung, thêm chuyển cảnh và chú thích."><meta name="theme-color" content="#0b0d1c"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><a class="back" href="../../index.html#projects"></a><div class="logo">🎭 MemeLab</div>
+<nav class="tabs" aria-label="Chức năng"><a href="index.html">🖼 Tạo Meme</a><a href="gif-tu-anh.html" class="on" aria-current="page">🎞 GIF từ ảnh</a><a href="video-gif.html">🎬 Video → GIF</a><a href="ban-nhap.html">💾 Bản nháp</a><a href="so-do-trang.html">🗺 Sơ đồ trang</a></nav></header>
+<main>
+<h1 class="sr">MemeLab – GIF từ ảnh</h1>
+<p class="crumb"><a href="../../index.html#projects">Hồ sơ</a> › <a href="index.html">MemeLab</a> › GIF từ ảnh</p>
+<section id="tab-slide" class="tab on">
+ <div class="grid2"><div class="card"><h2>1. Chọn ảnh</h2><label class="btn big">📁 Thêm nhiều ảnh<input type="file" id="slFiles" accept="image/*" multiple hidden></label><p class="hint">Mỗi ảnh là một khung hình. Dùng nút ▲▼ để sắp xếp, chỉnh thời gian hiển thị từng ảnh.</p><ul id="slList" class="frames"></ul></div>
+  <div class="card"><h2>2. Tùy chọn</h2><div class="row"><label>Rộng <select id="slW"><option>240</option><option selected>360</option><option>480</option><option>640</option></select></label><label>Tỉ lệ <select id="slAsp"><option value="1">1:1</option><option value="1.3333" selected>4:3</option><option value="1.7778">16:9</option><option value="0.75">3:4</option><option value="0.5625">9:16</option></select></label><label>Hiển thị <select id="slFit"><option value="contain">Vừa khung</option><option value="cover">Phủ kín</option></select></label><label>Màu nền <input type="color" id="slBg" value="#000000"></label></div>
+   <div class="row"><label>Thời gian mặc định <select id="slDef"><option value="300">0.3 giây</option><option value="500" selected>0.5 giây</option><option value="800">0.8 giây</option><option value="1200">1.2 giây</option></select></label><button class="btn s" id="slApply">Áp dụng cho tất cả</button><label>Chuyển cảnh <select id="slTr"><option value="0">Không</option><option value="3">Mờ dần (nhẹ)</option><option value="6">Mờ dần (mượt)</option></select></label></div>
+   <label>Chú thích (tùy chọn)<input type="text" id="slCap" placeholder="Chữ hiện ở cuối mọi khung hình" maxlength="80"></label>
+   <div class="row"><button class="btn" id="slPrev">▶ Xem thử</button><button class="btn p" id="slMk">🎞 Tạo GIF</button></div><canvas id="slCv" class="pv" width="360" height="270" aria-label="Xem thử"></canvas><progress id="slProg" max="100" value="0" hidden></progress><div id="slOut" class="out"></div></div></div>
+</section>
+<footer class="foot"><a class="btn p" href="index.html">← Quay về MemeLab (Tạo Meme)</a><a class="btn" href="../../index.html#projects">← Quay về trang Hồ sơ</a><a class="btn" href="so-do-trang.html">🗺 Xem sơ đồ trang</a></footer>
+</main><div class="toast" id="toast" role="status"></div>
+<script defer src="gif.js"></script><script defer src="common.js"></script><script defer src="slide.js"></script>
+</body></html>
